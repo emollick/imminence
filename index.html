@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>IMMINENCE</title>
+<meta name="description" content="A very large something is arriving over Fairhill: three inks on cream stock. Light is the paper showing through.">
+<meta property="og:title" content="IMMINENCE">
+<meta property="og:description" content="A suburb, on the last evening: three inks, a patient gold, and a circle where the ink was never going to reach.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://the-imminence.netlify.app/">
+<meta property="og:image" content="https://the-imminence.netlify.app/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><circle cx="32" cy="32" r="22" fill="none" stroke="%23efdfae" stroke-width="6" opacity="0.95"/><circle cx="32" cy="32" r="5" fill="%23efdfae" opacity="0.8"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.169.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.169.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- HUD -->
+<div id="hud" aria-hidden="true">
+  <div id="cap"></div>
+  <div id="announce"></div>
+  <div id="ret">
+    <svg width="46" height="46" viewBox="0 0 46 46">
+      <circle id="retDot" cx="23" cy="23" r="1.6" fill="rgba(44,42,82,0.9)"/>
+      <circle id="retRing" cx="23" cy="23" r="14" fill="none" stroke="rgba(44,42,82,0.0)" stroke-width="1"/>
+      <circle id="retProg" cx="23" cy="23" r="14" fill="none" stroke="rgba(163,58,58,0.95)" stroke-width="1.8"
+              stroke-dasharray="87.96" stroke-dashoffset="87.96" transform="rotate(-90 23 23)"/>
+    </svg>
+    <div id="tlabel"></div>
+  </div>
+  <div id="line"><div id="lineLabel"></div><div id="lineText"></div></div>
+  <div id="tally"><span id="tallyStar">✦</span><span id="tallyN">0</span></div>
+</div>
+
+<!-- touch controls -->
+<div id="touchui">
+  <div id="stickZone"></div>
+  <div id="stick"><div id="stickKnob"></div></div>
+  <div id="btnSee">SEE</div>
+  <div id="btnSit">SIT</div>
+</div>
+
+<!-- start -->
+<div id="start">
+  <div class="startInner">
+    <div id="startRing"></div>
+    <h1>IMMINENCE</h1>
+    <div class="sub">a suburb, on the last evening</div>
+    <div class="prose">
+      Everyone in Fairhill grew up knowing it would come — the way you know about
+      winter. Nobody moved away over it. This week, the whole town knew which
+      evening.
+      <br><br>
+      Nothing is asked of anyone tonight. But it is the custom, on the last evening,
+      to go out and see the small things once more, before they are gathered.
+      <br><br>You have the evening.
+    </div>
+    <div class="keys keysDesk">
+      <span><b>W A S D</b> walk</span><span><b>mouse</b> look</span><span><b>hold E</b> see</span><span><b>Q</b> sit</span><span><b>M</b> sound</span>
+    </div>
+    <div class="keys keysTouch">
+      <span><b>left thumb</b> walk</span><span><b>right thumb</b> look</span><span><b>hold SEE</b> see</span><span><b>SIT</b> sit</span>
+    </div>
+    <button id="begin">begin the evening</button>
+    <div class="foot">headphones, if you have them · about ten minutes · it cannot be paused</div>
+  </div>
+</div>
+
+<!-- pause -->
+<div id="pause">
+  <div class="pauseInner">
+    <div class="pauseTitle">You looked away.</div>
+    <div class="pauseNote">The evening is not paused. It can't be.</div>
+    <button id="resume">go back outside</button>
+    <div class="pauseKeys">W A S D walk · hold E to see · Q to sit · M sound</div>
+  </div>
+</div>
+
+<!-- the constellation coda -->
+<div id="coda">
+  <div id="codaHead">SEEN, THIS EVENING, IN FAIRHILL</div>
+  <div id="codaGlyph"></div>
+  <svg id="codaSvg"></svg>
+  <div id="codaLabel"></div>
+  <div id="codaEnd">
+    <div id="codaStats"></div>
+    <div id="codaFinal"></div>
+    <div id="codaBtns">
+      <button id="keepList">keep the list</button>
+      <button id="again">another evening</button>
+    </div>
+  </div>
+</div>
+
+<div id="fallback" style="display:none">
+  <div class="pauseInner"><div class="pauseTitle">The light flickered.</div>
+  <div class="pauseNote">Something interrupted the graphics. Reload the page — the evening will begin again.</div></div>
+</div>
+
+<script type="module" src="src/main.js?v=4"></script>
+</body>
+</html>
