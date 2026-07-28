@@ -26,7 +26,12 @@ export class WalkControls {
     this._bobT = 0;
     this._stepAcc = 0;
     this._speed = 0;
-    this.touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0 || /[?&]touch\b/.test(location.search);
+    // touch UI only when the PRIMARY pointer is coarse (phones, tablets) —
+    // capability checks (maxTouchPoints) misclassify touchscreen laptops and
+    // strand PC players in drag-look. Hybrids that do touch the screen get the
+    // touch UI the moment a real touch arrives (below).
+    this.touch = (window.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches)
+      || /[?&]touch\b/.test(location.search);
     this.stick = { on: false, x: 0, y: 0 };
 
     window.addEventListener('keydown', e => {
@@ -71,9 +76,14 @@ export class WalkControls {
     canvas.addEventListener('pointerup', e => { if (drag && e.pointerId === drag.id) drag = null; });
 
     if (this.touch) this._touchUI();
+    else window.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'touch' && !this.touch) { this.touch = true; this._touchUI(); }
+    }, true);
   }
 
   _touchUI() {
+    if (this._touchInit) return;
+    this._touchInit = true;
     document.body.classList.add('touch');
     const zone = document.getElementById('stickZone');
     const stickEl = document.getElementById('stick');
